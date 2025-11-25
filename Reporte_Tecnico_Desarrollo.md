@@ -6,7 +6,10 @@ Este videojuego es una aventura 2D con elementos de RPG y puzzles. El jugador co
 ## 2. Implementación de Mecánicas (Evidencia de Código)
 
 ### 2.1 Eventos
-- **Descripción de la lógica:** El sistema de eventos principal se basa en dos mecanismos clave: la interacción con objetos del mundo y la activación de puzzles. Para las interacciones generales, se utiliza una interfaz `IInteractable` que los objetos pueden implementar. Un script en el jugador (`InteractionDetector.cs`) detecta estos objetos mediante un trigger y, al pulsar un botón, invoca el método `Interact()` del objeto. Para los puzzles, se utiliza el patrón Observer con eventos de C# (`Action<string>`). El `PuzzleManager` invoca el evento `OnPuzzleCompleted` cuando un puzzle se resuelve, permitiendo que otros sistemas (como puertas o NPCs) reaccionen a este suceso sin estar directamente acoplados.
+- **Descripción de la lógica:** El sistema de eventos principal se basa en tres mecanismos clave: la interacción con el mundo, la resolución de puzzles y la gestión de misiones.
+  1.  **Interacción con el Mundo:** Se utiliza una interfaz `IInteractable` que los objetos (como NPCs, cofres o palancas) pueden implementar. Un script en el jugador (`InteractionDetector.cs`) detecta estos objetos mediante un trigger y, al pulsar un botón, invoca su método `Interact()`. Esta interacción es fundamental para iniciar diálogos y, crucialmente, aceptar misiones de los NPCs.
+  2.  **Resolución de Puzzles:** Se utiliza el patrón Observer con eventos de C# (`Action<string>`). El `PuzzleManager` invoca el evento `OnPuzzleCompleted` cuando un puzzle se resuelve, permitiendo que otros sistemas (como puertas) reaccionen a este suceso sin estar directamente acoplados.
+  3.  **Gestión de Misiones:** Al interactuar con un NPC, este puede ofrecer una misión. La aceptación de dicha misión es un evento que llama a `QuestController.Instance.AcceptQuest(quest)`, añadiendo la misión a la lista de tareas activas del jugador.
 - **Evidencia:**
 ```csharp
 // Extraído de InteractionDetector.cs
@@ -148,9 +151,51 @@ private void OnTriggerEnter2D(Collider2D collision)
 }
 ```
 
-### 2.5 Sistema de Puntaje (Score)
-- **Descripción:** Tras analizar el código fuente, no se ha encontrado evidencia de un sistema de puntaje (score) tradicional. La progresión del jugador parece estar más ligada a la finalización de puzzles, la obtención de objetos y el avance en la historia, en lugar de la acumulación de puntos.
-- **Evidencia:** N/A (No implementado)
+### 2.5 Sistema de Puntaje y Progresión
+- **Descripción:** Tras analizar el código fuente, se confirma que no existe un sistema de puntaje (score) tradicional. En su lugar, la progresión del jugador está directamente ligada a la finalización de puzzles y, fundamentalmente, al cumplimiento de misiones (quests) que a menudo requieren recolectar objetos específicos. El `QuestController` gestiona estas misiones y se vincula con el `InventoryController` para actualizar el progreso automáticamente a medida que el jugador recoge objetos del mundo. Esto crea un ciclo de juego centrado en la exploración y la resolución de objetivos.
+- **Evidencia:**
+```csharp
+// Recolección de objetos que dispara el evento de inventario, extraído de PlayerItemCollector.cs
+private void OnTriggerEnter2D(Collider2D collision)
+{
+    if (collision.CompareTag("Item"))
+    {
+        Item item = collision.GetComponent<Item>();
+        if (item != null)
+        {
+            // Llama al InventoryController, que a su vez notificará al QuestController
+            bool itemAdded = inventoryController.AddItem(collision.gameObject);
+
+            if (itemAdded)
+            {
+                item.Collect();
+            }
+        }
+    }
+}
+
+// El QuestController reacciona a los cambios del inventario, extraído de QuestController.cs
+private void Awake()
+{
+    // ...
+    // El QuestController se suscribe a los cambios del inventario
+    InventoryController.Instance.OnInventoryChanged += CheckInventoryForQuest;
+}
+
+public void CheckInventoryForQuest()
+{
+    Dictionary<int, int> itemCounts = InventoryController.Instance.GetItemCounts();
+
+    foreach (QuestProgress quest in activeQuests)
+    {
+        foreach (QuestObjective questObjective in quest.quest.objectives)
+        {
+            // ... Lógica para comprobar si la cantidad de objetos recolectados cumple el objetivo ...
+        }
+    }
+    questUI.UpdateQuestUI();
+}
+```
 
 ### 2.6 Oportunidades o Intentos
 - **Descripción:** El concepto de "intentos" está implementado en el sistema de puzzles. Cada nivel de puzzle (`LevelData`) define un número máximo de ejecuciones (`maxExecutions`). El `PuzzleManager` lleva un contador (`executionCount`) que se incrementa cada vez que el jugador ejecuta la secuencia de comandos. Si el contador supera el máximo permitido, el jugador pierde la oportunidad y debe reiniciar el puzzle.
