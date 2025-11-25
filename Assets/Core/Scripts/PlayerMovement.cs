@@ -125,6 +125,10 @@ public class PlayerMovement : MonoBehaviour
 
     void PlayFootseps()
     {
+        if (!CanMove || moveInput.sqrMagnitude < 0.01f) 
+        {
+            return;
+        }
         SoundEffectManager.Play("Footstep", true);
     }
 }

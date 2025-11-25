@@ -16,6 +16,10 @@ PrefabInstance:
       propertyPath: itemName
       value: Agua Sucia
       objectReference: {fileID: 0}
+    - target: {fileID: -3344930965325424671, guid: 5f12823c06d9590408979db55c50d565, type: 3}
+      propertyPath: effectType
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 817783833200907795, guid: 5f12823c06d9590408979db55c50d565, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5

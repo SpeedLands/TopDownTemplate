@@ -10,12 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 195c2b6bd385a634ba4168f69106f48b, type: 3}
-  m_Name: Nuevo Comando
+  m_Name: atacar
   m_EditorClassIdentifier: Assembly-CSharp::Command
-  comandKeyword: 
-  description: 
-  icon: {fileID: 0}
+  comandKeyword: atacar
+  description: "Causa Da\xF1o al enemigo"
+  icon: {fileID: 1509163340474212072, guid: 6ea92091eca2ff34ba267eeed05e7cdd, type: 3}
+  brokenIcon: {fileID: -7635884486496366486, guid: c043ae46a0ed3124993eec94735c78a4, type: 3}
   isBroken: 0
-  maxUses: 1
-  currentUses: 1
-  power: 0
+  maxUses: 2
+  power: 1
+  effectDuration: 0

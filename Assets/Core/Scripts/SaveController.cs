@@ -1,26 +1,46 @@
-using System.Collections; 
+using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Unity.Cinemachine;
 using UnityEngine;
+using UnityEngine.SceneManagement; // <--- NECESARIO 1: Para recargar la escena
 
 public class SaveController : MonoBehaviour
 {
     [Header("UI Transiciones")]
     public CanvasGroup transitionGroup;
     public float fadeDuration = 1.0f;
+    
+    // Configuración para el Game Over
+    [Header("Configuración Game Over")]
+    public float waitBeforeReload = 3.0f; // Tiempo de espera tras morir
+
     private string saveLocation;
     private InventoryController inventoryController;
     private HotBarController hotBarController;
     private Chest[] chests;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+
+    // --- NUEVO 2: Suscribirse al evento de muerte ---
+    private void OnEnable()
+    {
+        // Si tienes el script PlayerHealth con el evento estático:
+        PlayerHealth.OnPlayerDied += StartReloadSequence;
+    }
+
+    private void OnDisable()
+    {
+        // Siempre desuscribirse para evitar errores al cambiar de escena
+        PlayerHealth.OnPlayerDied -= StartReloadSequence;
+    }
+
     IEnumerator Start()
     {
+        // (Tu código de Fade In original se mantiene igual)
         if (transitionGroup != null)
         {
-            transitionGroup.alpha = 1f; // Opacidad al máximo
-            transitionGroup.blocksRaycasts = true; // Bloquear clicks del mouse
+            transitionGroup.alpha = 1f; 
+            transitionGroup.blocksRaycasts = true; 
         }
 
         yield return null; 
@@ -28,7 +48,7 @@ public class SaveController : MonoBehaviour
         yield return new WaitForSeconds(0.5f);
 
         InitializeComponents();
-        LoadGame();
+        LoadGame(); // <--- Aquí carga los datos al iniciar
 
         if (transitionGroup != null)
         {
@@ -36,16 +56,50 @@ public class SaveController : MonoBehaviour
             while (timer < fadeDuration)
             {
                 timer += Time.deltaTime;
-                // Va bajando el alpha de 1 a 0 poco a poco
                 transitionGroup.alpha = Mathf.Lerp(1f, 0f, timer / fadeDuration);
                 yield return null;
             }
 
-            // Aseguramos que quede invisible y desbloqueamos el mouse
             transitionGroup.alpha = 0f;
             transitionGroup.blocksRaycasts = false;
         }
     }
+
+    // --- NUEVO 3: La secuencia de recarga ---
+    // Esta función se llama automáticamente cuando el jugador muere
+    private void StartReloadSequence()
+    {
+        StartCoroutine(ReloadGameRoutine());
+    }
+
+    IEnumerator ReloadGameRoutine()
+    {
+        // 1. Esperamos un poco para que el jugador vea que murió
+        yield return new WaitForSeconds(waitBeforeReload);
+
+        // 2. Fade Out (Pantalla a negro)
+        if (transitionGroup != null)
+        {
+            transitionGroup.blocksRaycasts = true; // Bloquear clicks
+            float timer = 0f;
+            while (timer < fadeDuration)
+            {
+                timer += Time.deltaTime;
+                // Lerp de 0 (transparente) a 1 (negro)
+                transitionGroup.alpha = Mathf.Lerp(0f, 1f, timer / fadeDuration);
+                yield return null;
+            }
+            transitionGroup.alpha = 1f;
+        }
+
+        // 3. Recargamos la escena actual
+        // Esto reinicia todo y disparará el Start() de nuevo, cargando el JSON guardado.
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
+
+    // ---------------------------------------------------------
+    // --- EL RESTO DE TU CÓDIGO SIGUE IGUAL ---
+    // ---------------------------------------------------------
 
     public void InitializeComponents()
     {
@@ -57,6 +111,7 @@ public class SaveController : MonoBehaviour
 
     public void SaveGame()
     {
+        // (Tu lógica de guardar...)
         SaveData saveData = new SaveData
         {
             playerPosition = GameObject.FindGameObjectWithTag("Player").transform.position,
@@ -69,12 +124,13 @@ public class SaveController : MonoBehaviour
         };
 
         File.WriteAllText(saveLocation, JsonUtility.ToJson(saveData));
+        Debug.Log("Juego Guardado en: " + saveLocation); // Debug opcional
     }
 
     private List<ChestSaveData> GetChestsStates()
     {
+        // (Tu lógica de cofres...)
         List<ChestSaveData> chestsStates = new List<ChestSaveData>();
-
         foreach (Chest chest in chests)
         {
             ChestSaveData chestSaveData = new ChestSaveData
@@ -89,14 +145,26 @@ public class SaveController : MonoBehaviour
 
     public void LoadGame()
     {
+        // (Tu lógica de cargar...)
         if (File.Exists(saveLocation))
         {
             SaveData saveData = JsonUtility.FromJson<SaveData>(File.ReadAllText(saveLocation));
-            GameObject.FindGameObjectWithTag("Player").transform.position = saveData.playerPosition;
-            PolygonCollider2D saveMapBoundary = GameObject.Find(saveData.mabBoundary).GetComponent<PolygonCollider2D>();
-            FindAnyObjectByType<CinemachineConfiner2D>().BoundingShape2D = saveMapBoundary;
-            MapController_Manual.Instance?.HighLightArea(saveData.mabBoundary);
-            MapController_Dynamic.Instance?.GenerateMap(saveMapBoundary);
+            
+            // Verificamos si el jugador existe antes de moverlo (por seguridad)
+            GameObject player = GameObject.FindGameObjectWithTag("Player");
+            if (player != null)
+                player.transform.position = saveData.playerPosition;
+
+            // ... resto de tu lógica de carga ...
+            GameObject boundaryObj = GameObject.Find(saveData.mabBoundary);
+            if (boundaryObj != null)
+            {
+                 PolygonCollider2D saveMapBoundary = boundaryObj.GetComponent<PolygonCollider2D>();
+                 FindAnyObjectByType<CinemachineConfiner2D>().BoundingShape2D = saveMapBoundary;
+                 MapController_Manual.Instance?.HighLightArea(saveData.mabBoundary);
+                 MapController_Dynamic.Instance?.GenerateMap(saveMapBoundary);
+            }
+            
             inventoryController.SetInventoryItems(saveData.inventorySaveData);
             hotBarController.SetHotBarItems(saveData.hotBarSaveData);
             LoadChestsStates(saveData.chestSaveData);
@@ -105,6 +173,7 @@ public class SaveController : MonoBehaviour
         }
         else
         {
+            // Si no hay guardado, iniciamos uno nuevo
             SaveGame();
             inventoryController.SetInventoryItems(new List<InventorySaveData>());
             hotBarController.SetHotBarItems(new List<InventorySaveData>());
@@ -114,6 +183,7 @@ public class SaveController : MonoBehaviour
 
     private void LoadChestsStates(List<ChestSaveData> chestStates)
     {
+        // (Tu lógica de cofres...)
         foreach (Chest chest in chests)
         {
             ChestSaveData chestSaveData = chestStates.FirstOrDefault(c => c.chestID == chest.ChestID);

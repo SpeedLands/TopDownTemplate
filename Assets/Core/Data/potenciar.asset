@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 195c2b6bd385a634ba4168f69106f48b, type: 3}
+  m_Name: potenciar
+  m_EditorClassIdentifier: Assembly-CSharp::Comand
+  comandKeyword: potenciar
+  description: Aumenta el ataque por 3 turnos
+  icon: {fileID: 6969427886737629405, guid: f0a51bafa6112da4dab70637f3d9da1d, type: 3}
+  brokenIcon: {fileID: 6924032870136856138, guid: ff9d1a7381ba3524bbb123ce980e3799, type: 3}
+  isBroken: 0
+  maxUses: 1
+  power: 5
+  effectDuration: 3
