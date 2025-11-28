@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81b68d338a031504d8aeb30195ba0410, type: 3}
+  m_Name: Dice 20
+  m_EditorClassIdentifier: Assembly-CSharp::DiceItem
+  itemName: Dice 20
+  description: Este dado incremenata todas tus estadisticas
+  icon: {fileID: -5843691984524311486, guid: 7d9bf0c0245a2304b82263ad8e2a0364, type: 3}
+  damageBonus: 1
+  maxHealthBonus: 4
+  failureChanceReduction: 0.05

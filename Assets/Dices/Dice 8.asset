@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81b68d338a031504d8aeb30195ba0410, type: 3}
+  m_Name: Dice 8
+  m_EditorClassIdentifier: Assembly-CSharp::DiceItem
+  itemName: Dice 8
+  description: Este Item baja la probabilidad de error
+  icon: {fileID: 526689974325045886, guid: 4f7a281f6fd579847bcf52ec3566395b, type: 3}
+  damageBonus: 0
+  maxHealthBonus: 0
+  failureChanceReduction: 0.05

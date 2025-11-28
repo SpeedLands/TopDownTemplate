@@ -92,9 +92,10 @@ public class BattleManager : MonoBehaviour
 
         state = BattleState.PlayerTurn;
         uiManager.UpdateCommandStatusUI(playerKnownCommands, currentBuffCommand, buffRemainingTurns);
+        uiManager.UpdateEnemyHealthBar(currentEnemyStats.currentHealth, currentEnemyStats.maxHealth);
         uiManager.LogToConsole("¡Un " + enemy.name + " te desafía! Escribe tus comandos.");
         uiManager.ShowConsole(false);
-        uiManager.UpdatePlayerInfo("CHUY", 1);
+        uiManager.UpdatePlayerInfo("CHUY", playerStats.level);
     }
 
     public void ProcessPlayerCommands(string rawInput)
@@ -367,6 +368,7 @@ public class BattleManager : MonoBehaviour
                         SoundEffectManager.Play("EnemyHeal");
                         
                         currentEnemyStats.Heal(action.power);
+                        uiManager.UpdateEnemyHealthBar(currentEnemyStats.currentHealth, currentEnemyStats.maxHealth);
                         break;
                     case EnemyAction.ActionType.SpecialAttack:
                         uiManager.LogToConsole($"¡{currentEnemy.name} carga energía!");

@@ -78,16 +78,16 @@ public class ItemDragHandler : MonoBehaviour, IDragHandler, IBeginDragHandler, I
         }
         else
         {
-            if (!IsWithinInventory(eventData.position))
-            {
-                DropItem(originalSlot);
-            }
-            else
-            {
+            // if (!IsWithinInventory(eventData.position))
+            // {
+            //     DropItem(originalSlot);
+            // }
+            // else
+            // {
                 transform.SetParent(originalParent);
                 GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
 
-            }
+            // }
 
         }
     }

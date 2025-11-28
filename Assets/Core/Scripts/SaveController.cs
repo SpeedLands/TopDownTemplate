@@ -62,6 +62,7 @@ public class SaveController : MonoBehaviour
 
             transitionGroup.alpha = 0f;
             transitionGroup.blocksRaycasts = false;
+            PauseController.SetPause(false);
         }
     }
 
