@@ -42,6 +42,12 @@ public class InventoryController : MonoBehaviour
             }
         }
         OnInventoryChanged?.Invoke();
+
+        PlayerStats stats = FindAnyObjectByType<PlayerStats>();
+        if (stats != null)
+        {
+            stats.RecalculateStats();
+        }
     }
 
     public Dictionary<int, int> GetItemCounts() => itemCountChache;

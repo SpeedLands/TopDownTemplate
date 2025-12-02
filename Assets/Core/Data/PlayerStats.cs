@@ -6,68 +6,148 @@ public class PlayerStats : MonoBehaviour
     [Tooltip("The player's current level.")]
     public int level = 1;
 
-    [Tooltip("The player's programming skill level, affecting command failure rates.")]
+    [Tooltip("The player's programming skill level.")]
     public int programmingSkill = 1;
 
-    [Tooltip("The player's maximum health in quarter hearts.")]
-    public int maxHealth = 12; // Ejemplo: 3 corazones = 12 cuartos
+    [Tooltip("Vida base INICIAL (sin contar nivel ni dados).")]
+    public int baseMaxHealth = 12;
+    [HideInInspector] public int maxHealth; // Vida TOTAL calculada
 
-    [Tooltip("The base damage the player deals with attacks.")]
-    public int baseDamage = 1;
+    [Tooltip("Daño base INICIAL (sin contar nivel ni dados).")]
+    public int baseAttack = 1;  
+    [HideInInspector] public int baseDamage; // Daño TOTAL calculado
 
     [Header("Progression")]
-    [Tooltip("The current experience points of the player.")]
     public int currentExperience = 0;
-
-    [Tooltip("The experience points needed to reach the next level.")]
     public int experienceForNextLevel = 100;
 
-    // --- Eventos ---
-    // Se dispara cuando las estadísticas del jugador cambian (ej. al subir de nivel)
+    // Variable interna para guardar cuánto reducen los dados el error
+    private float currentFailureReduction = 0f; 
+
+    private InventoryController inventory;
+
     public event System.Action OnStatsChanged;
 
-    /// <summary>
-    /// Adds experience points to the player and handles leveling up.
-    /// </summary>
-    /// <param name="amount">The amount of experience to add.</param>
+    void Awake()
+    {
+        inventory = FindAnyObjectByType<InventoryController>();
+    }
+
+    void Start()
+    {
+        RecalculateStats();
+    }
+
+    public void RecalculateStats()
+    {
+        // 1. CÁLCULO BASE (CORREGIDO)
+        // Usamos baseMaxHealth y baseAttack (los fijos), NO los acumulados.
+        int currentTotalHealth = baseMaxHealth + ((level - 1) * 4);
+        
+        // ¡AQUÍ ESTABA EL ERROR DEL 9! 
+        // Antes usabas 'baseDamage', ahora usamos 'baseAttack'.
+        int currentTotalDamage = baseAttack + (level - 1); 
+        
+        float currentTotalReduction = 0f;
+        
+        // 2. SUMAR DADOS
+        if (inventory != null && inventory.inventoryPanel != null) 
+        {
+            foreach (Transform slotTransform in inventory.inventoryPanel.transform) 
+            {
+                Slot slot = slotTransform.GetComponent<Slot>();
+                if (slot != null && slot.currentItem != null) 
+                {
+                    Item item = slot.currentItem.GetComponent<Item>();
+                    if (item != null && item.diceData != null) 
+                    {
+                        currentTotalDamage += item.diceData.damageBonus;
+                        currentTotalHealth += item.diceData.maxHealthBonus;
+                        
+                        // Ahora sí sumamos la reducción de error
+                        currentTotalReduction += item.diceData.failureChanceReduction;
+                    }
+                }
+            }
+        }
+
+        // 3. APLICAR RESULTADOS
+        this.maxHealth = currentTotalHealth;
+        this.baseDamage = currentTotalDamage;
+        this.currentFailureReduction = currentTotalReduction; // Guardamos la reducción para usarla luego
+
+        // 4. ACTUALIZAR SALUD REAL
+        if (GetComponent<PlayerHealth>() != null)
+            GetComponent<PlayerHealth>().UpdateMaxHealthInBattle(this.maxHealth);
+
+        // 5. ACTUALIZAR UI
+        OnStatsChanged?.Invoke();
+
+        // Debug para que veas en consola que los números ahora sí cuadran
+        Debug.Log($"STATS: Nivel {level} | Vida: {maxHealth} | Daño: {baseDamage} | Reducción Error: {currentFailureReduction:P0}");
+    }
+
     public void AddExperience(int amount)
     {
         currentExperience += amount;
-        Debug.Log($"Player gained {amount} XP. Total XP: {currentExperience}/{experienceForNextLevel}");
-
-        // Check if the player has enough experience to level up
         while (currentExperience >= experienceForNextLevel)
         {
             LevelUp();
         }
+        OnStatsChanged?.Invoke();
     }
 
     private void LevelUp()
     {
         currentExperience -= experienceForNextLevel;
         level++;
-
-        // --- Improve stats on level up ---
         programmingSkill++;
-        maxHealth += 4; // Aumenta un corazón (4 cuartos)
-        baseDamage++;
-        experienceForNextLevel = Mathf.RoundToInt(experienceForNextLevel * 1.5f); // Increase XP requirement for next level
+        
+        // NOTA: Ya no sumamos manualmente vida ni daño aquí.
+        // RecalculateStats usará el nuevo 'level' para hacer la matemática correcta.
+        
+        experienceForNextLevel = Mathf.RoundToInt(experienceForNextLevel * 1.5f);
 
         Debug.Log($"LEVEL UP! Player is now level {level}.");
-
-        // Notify other systems that stats have changed
-        OnStatsChanged?.Invoke();
+        RecalculateStats(); 
     }
 
-    /// <summary>
-    /// Gets the current probability of a command failing.
-    /// The higher the programming skill, the lower the chance of failure.
-    /// </summary>
-    /// <returns>A float value between 0.0 and 1.0 representing the failure chance.</returns>
     public float GetCommandFailureChance()
     {
-        // Example formula: Starts at 25% and decreases with skill.
-        // Never goes below 5%.
-        return Mathf.Max(0.05f, 0.25f - (programmingSkill * 0.02f));
+        // 1. Probabilidad Base según Skill
+        float baseChance = 0.25f - (programmingSkill * 0.02f);
+        
+        // 2. Restamos lo que nos dan los dados (CORREGIDO)
+        float finalChance = baseChance - currentFailureReduction;
+
+        // 3. Nunca menos de 5%
+        return Mathf.Max(0.05f, finalChance);
+    }
+
+    public PlayerStatsSaveData GetStatsData()
+    {
+        return new PlayerStatsSaveData
+        {
+            level = this.level,
+            programmingSkill = this.programmingSkill,
+            maxHealth = this.maxHealth,
+            baseDamage = this.baseDamage,
+            currentExperience = this.currentExperience,
+            experienceForNextLevel = this.experienceForNextLevel
+        };
+    }
+
+    public void LoadStatsData(PlayerStatsSaveData data)
+    {
+        if (data == null) return;
+        if (data.level <= 0) return;
+
+        this.level = data.level;
+        this.programmingSkill = data.programmingSkill;
+        this.currentExperience = data.currentExperience;
+        this.experienceForNextLevel = data.experienceForNextLevel;
+
+        // Al cargar, recalculamos para asegurarnos que los dados se apliquen bien
+        RecalculateStats(); 
     }
 }

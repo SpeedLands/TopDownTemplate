@@ -20,7 +20,10 @@ public class Item : MonoBehaviour
     public string itemName;
     public int quantity = 1;
 
-    [Header("Configuración de Uso")] // --- NUEVO ---
+    [Header("Persistencia")]
+    public string worldID;
+
+    [Header("Configuración de Uso")]
     [Tooltip("¿Qué hace este objeto al usarse?")]
     public ItemEffectType effectType; 
     [Tooltip("Cantidad de vida que cura o quita.")]
@@ -38,11 +41,27 @@ public class Item : MonoBehaviour
         spriteRenderer = GetComponent<SpriteRenderer>();
     }
 
+    private void Start()
+    {
+        // 1. Generar ID único si no tiene (o regenerarlo siempre para asegurar consistencia)
+        if (string.IsNullOrEmpty(worldID))
+        {
+            worldID = GlobalHelper.GenerateUniqueID(gameObject);
+        }
+    }
+
     public void Collect()
     {
         if (itemColider != null) itemColider.enabled = false;
         else Debug.LogWarning("Se llamó a Collect() en un item sin Collider2D.");
         
+        // Marcar como recolectado
+        SaveController saveController = FindAnyObjectByType<SaveController>();
+        if (saveController != null)
+        {
+            saveController.MarkItemAsCollected(worldID);
+        }
+
         StartCoroutine(CollectAnimationRoutine());
     }
 
@@ -112,13 +131,11 @@ public class Item : MonoBehaviour
         }
     }
 
-    // --- AQUÍ ESTÁ LA MAGIA ---
     public virtual void UseItem()
     {
         Debug.Log($"Usando item: {itemName}");
 
         // 1. Buscamos al jugador (PlayerHealth)
-        // Usamos FindFirstObjectByType (es el nuevo nombre de FindAnyObjectByType en versiones nuevas, ambos sirven)
         PlayerHealth playerHealth = FindFirstObjectByType<PlayerHealth>();
 
         if (playerHealth != null)
@@ -129,9 +146,6 @@ public class Item : MonoBehaviour
             switch (effectType)
             {
                 case ItemEffectType.Heal:
-                    // Opcional: Solo usar si no tiene la vida llena
-                    // if (playerHealth.currentHealth < playerHealth.maxHealth) { ... }
-                    
                     playerHealth.Heal(effectAmount);
                     SoundEffectManager.Play("Heal"); // Sonido
                     Debug.Log($"¡{itemName} curó {effectAmount} de vida!");
@@ -165,20 +179,13 @@ public class Item : MonoBehaviour
         // Si este item es parte del inventario global, debemos avisarle al controlador
         if (InventoryController.Instance != null)
         {
-            // Opción A: Si tienes un método para usar items en el Controller
-            // InventoryController.Instance.ConsumeItem(this);
-            
-            // Opción B (Más directa según tu lógica actual):
             // Restamos cantidad visualmente
             RemoveStack(1);
 
             // Si la cantidad llega a 0, el InventoryController debería encargarse de destruir el objeto UI
-            // O podemos forzar la actualización aquí:
             if (quantity <= 0)
             {
                 Destroy(gameObject); 
-                // Nota: Asegúrate de que el InventoryController sepa que este slot quedó vacío
-                // para que no intente guardar un item fantasma.
             }
         }
     }

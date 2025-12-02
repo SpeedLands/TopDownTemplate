@@ -84,9 +84,8 @@ public class BattleManager : MonoBehaviour
 
         errorCount = 0;
         usedCommandsThisTurn = new List<Comand>();
-        // uiManager.UpdateErrorCount(errorCount);
 
-        ApplyDiceBonuses();
+        battlePlayerStats = new PlayerBattleStats(playerStats); 
 
         foreach (var comand in playerKnownCommands) comand.Reset();
 
@@ -96,6 +95,9 @@ public class BattleManager : MonoBehaviour
         uiManager.LogToConsole("¡Un " + enemy.name + " te desafía! Escribe tus comandos.");
         uiManager.ShowConsole(false);
         uiManager.UpdatePlayerInfo("CHUY", playerStats.level);
+
+        // --- NUEVO: Inicializar ayuda de comandos ---
+        uiManager.InitializeCommandHelper(playerKnownCommands);
     }
 
     public void ProcessPlayerCommands(string rawInput)
@@ -437,26 +439,6 @@ public class BattleManager : MonoBehaviour
         
         yield return new WaitForSeconds(1.5f);
         StartCoroutine(EndPlayerTurn());
-    }
-
-    // ... (ApplyDiceBonuses se mantiene igual) ...
-    private void ApplyDiceBonuses()
-    {
-        battlePlayerStats = new PlayerBattleStats(playerStats);
-        if (inventory != null) {
-            foreach (Transform slotTransform in inventory.inventoryPanel.transform) {
-                Slot slot = slotTransform.GetComponent<Slot>();
-                if (slot != null && slot.currentItem != null) {
-                    Item item = slot.currentItem.GetComponent<Item>();
-                    if (item != null && item.diceData != null) {
-                        battlePlayerStats.baseDamage += item.diceData.damageBonus;
-                        battlePlayerStats.maxHealth += item.diceData.maxHealthBonus;
-                        battlePlayerStats.failureChanceReduction += item.diceData.failureChanceReduction;
-                    }
-                }
-            }
-        }
-        player.GetComponent<PlayerHealth>().UpdateMaxHealthInBattle(battlePlayerStats.maxHealth);
     }
 
     private void EndBattle(bool playerWon)

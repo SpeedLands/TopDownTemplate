@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 2340077353352845328}
   - component: {fileID: 5509103039791677909}
   - component: {fileID: 6459409431155176795}
-  - component: {fileID: 1474324629072273730}
+  - component: {fileID: 5529487723221069715}
   m_Layer: 0
   m_Name: Puzzle
   m_TagString: Untagged
@@ -138,7 +138,7 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
---- !u!114 &1474324629072273730
+--- !u!114 &5529487723221069715
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -147,14 +147,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 6511908081431961490}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8fca397bda4e08141a69b53d1701759a, type: 3}
+  m_Script: {fileID: 11500000, guid: 3f7f64f1c3ca1a147a91c1c5affb9b94, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: '::'
-  puzzlePanel: {fileID: 0}
-  hotBar: {fileID: 0}
-  levelToLoad: {fileID: 11400000, guid: 48a0612f423a162478b1049b0b532982, type: 2}
-  gridGenerator: {fileID: 0}
-  commandExecutor: {fileID: 0}
-  onPuzzleSolved:
-    m_PersistentCalls:
-      m_Calls: []
+  m_EditorClassIdentifier: Assembly-CSharp::PuzzleActivator
+  puzzleToLoad: {fileID: 0}

@@ -22,6 +22,7 @@ public class GridGenerator : MonoBehaviour
     // Esta es la función principal que tu script Puzzle.cs llamará
     public void GenerateGrid(LevelData levelData)
     {
+        Debug.Log($"Generando grid para nivel: {levelData.puzzleId}");
         levelDataForWinCheck = levelData;
 
         // 2. Configurar el componente GridLayoutGroup
@@ -60,6 +61,7 @@ public class GridGenerator : MonoBehaviour
                     Robot = robotInstance.GetComponent<RobotController>();
                     // Le pasamos el 'transform' de este objeto (PuzzleArea)
                     Robot.Setup(levelData, x, y, transform);
+                    Debug.Log("Robot creado y asignado.");
                 }
             }
         }
@@ -88,17 +90,23 @@ public class GridGenerator : MonoBehaviour
 
     public void ClearGrid()
     {
+        Debug.Log("Limpiando grid...");
         // Limpiamos todos los tiles que son hijos de este objeto (PuzzleArea)
         foreach (Transform child in transform)
         {
             Destroy(child.gameObject);
         }
+        
+        // Detach children to remove them from hierarchy immediately (fixes layout issues with delayed Destroy)
+        transform.DetachChildren();
 
         // Nos aseguramos de que la referencia al robot también se limpie
         if (robotInstance != null)
         {
-            Destroy(robotInstance);
-            robotInstance = null; // ¡Importante! Ponemos la variable a null de verdad.
+            // robotInstance is usually a child of a tile, so it's already marked for destroy, 
+            // but we clear the reference.
+            robotInstance = null; 
         }
+        Robot = null; // Explicitly clear the public property
     }
 }

@@ -37,7 +37,11 @@ public class PuzzleManager : MonoBehaviour
         if (gridGenerator != null) gridGenerator.GenerateGrid(currentLevelData);
 
         // --- LÓGICA DE UI CENTRALIZADA ---
-        if (puzzleUIController != null) puzzleUIController.ShowPuzzleScreen(true, currentLevelData);
+        if (puzzleUIController != null) 
+        {
+            puzzleUIController.ShowPuzzleScreen(true, currentLevelData);
+            puzzleUIController.UpdateAttemptsText(executionCount, currentLevelData.maxExecutions);
+        }
         else Debug.LogError("PuzzleUIController no está asignado en PuzzleManager!");
         // ----------------------------------
 
@@ -68,7 +72,34 @@ public class PuzzleManager : MonoBehaviour
             return;
         }
         executionCount++;
+        
+        // Actualizar UI de intentos
+        if (puzzleUIController != null) 
+            puzzleUIController.UpdateAttemptsText(executionCount, currentLevelData.maxExecutions);
+
         StartCoroutine(ProcessSequence(commands));
+    }
+
+    public void ResetPuzzle()
+    {
+        if (currentLevelData == null) return;
+
+        executionCount = 0;
+        CurrentState = PuzzleState.Playing;
+
+        if (gridGenerator != null) 
+        {
+            gridGenerator.ClearGrid(); // Fix: Clear existing grid before generating a new one
+            gridGenerator.GenerateGrid(currentLevelData);
+        }
+
+        // Actualizar UI
+        if (puzzleUIController != null)
+        {
+            puzzleUIController.UpdateAttemptsText(executionCount, currentLevelData.maxExecutions);
+        }
+
+        Debug.Log("Puzzle reiniciado.");
     }
 
     private IEnumerator ProcessSequence(List<Command> commands)
@@ -93,6 +124,14 @@ public class PuzzleManager : MonoBehaviour
         if (puzzleIsSolved)
         {
             CurrentState = PuzzleState.Won;
+            
+            // --- PERSISTENCIA ---
+            if (SaveController.Instance != null)
+            {
+                SaveController.Instance.MarkPuzzleAsSolved(currentLevelData.puzzleId);
+            }
+            // --------------------
+
             OnPuzzleCompleted?.Invoke(currentLevelData.puzzleId);
             // Cierra automáticamente el puzzle al ganar
             UnloadPuzzle();

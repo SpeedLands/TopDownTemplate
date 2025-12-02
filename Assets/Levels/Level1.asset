@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Level1
   m_EditorClassIdentifier: Assembly-CSharp::LevelData
   puzzleId: DoorOpener
-  maxExecutions: 3
+  maxExecutions: 2
   allowedCommands:
   - {fileID: 5269073867982136207, guid: 5c4fe057bc70f974bae1f89481c203e8, type: 3}
   - {fileID: 5269073867982136207, guid: 5c4fe057bc70f974bae1f89481c203e8, type: 3}

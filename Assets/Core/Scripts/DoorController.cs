@@ -10,17 +10,39 @@ public class DoorController : MonoBehaviour
 
     // --- Unity Lifecycle Methods ---
 
+    private void Start()
+    {
+        // Si los datos ya están cargados, verificamos inmediatamente
+        if (SaveController.Instance != null && SaveController.Instance.isDataLoaded)
+        {
+            CheckPuzzleState();
+        }
+    }
+
     private void OnEnable()
     {
-        // Subscribe to the static event when this component becomes active.
         PuzzleManager.OnPuzzleCompleted += HandlePuzzleCompleted;
+        if (SaveController.Instance != null)
+        {
+            SaveController.Instance.OnDataLoaded += CheckPuzzleState;
+        }
     }
 
     private void OnDisable()
     {
-        // Unsubscribe from the event when the component is disabled or destroyed
-        // to prevent memory leaks.
         PuzzleManager.OnPuzzleCompleted -= HandlePuzzleCompleted;
+        if (SaveController.Instance != null)
+        {
+            SaveController.Instance.OnDataLoaded -= CheckPuzzleState;
+        }
+    }
+
+    private void CheckPuzzleState()
+    {
+        if (SaveController.Instance != null && SaveController.Instance.IsPuzzleSolved(puzzleIdToListenFor))
+        {
+            OpenDoor();
+        }
     }
 
     // --- Event Handler ---

@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
-using System.Collections; // Necesario para las corrutinas
+using System.Collections;
 using System.Collections.Generic;
 
 public class BattleUIManager : MonoBehaviour
@@ -13,9 +13,12 @@ public class BattleUIManager : MonoBehaviour
     [SerializeField] private Button commandListButton;
     [SerializeField] private Button executeButton;
 
+    [Header("Ayuda de Comandos")]
+    [SerializeField] private CommandHelperUI commandHelperUI; // --- NUEVO ---
+
     [Header("Nuevos Elementos UI")]
     [SerializeField] private Slider timeLimitSlider;
-    [SerializeField] private Image timerFillImage; // --- NUEVO: Arrastra aquí la imagen "Fill" dentro del Slider
+    [SerializeField] private Image timerFillImage; 
     [SerializeField] private GameObject consolePanel;
     private Animator enemyAnimator;
 
@@ -29,53 +32,72 @@ public class BattleUIManager : MonoBehaviour
     [SerializeField] private GameObject commandIconPrefab; 
 
     [Header("Contenedor de Errores")]
-    // [SerializeField] private TMP_Text errorCountText;
     [SerializeField] private Transform errorContainer;  
-    private Vector3 originalErrorPos; // Para guardar la posición original y poder "temblar"
+    private Vector3 originalErrorPos; 
 
     [Header("Consola de Depuración")]
     [SerializeField] private TMP_Text consoleText;
     [Tooltip("Velocidad a la que aparecen las letras (segundos por letra).")]
-    [SerializeField] private float typewriterSpeed = 0.02f; // --- NUEVO
+    [SerializeField] private float typewriterSpeed = 0.02f; 
 
     // Variables internas para efectos
     private Coroutine typingCoroutine;
 
     [Header("Barras de Vida")]
-    // [SerializeField] private Slider enemyHealthSlider; // Arrastra aquí el slider del enemigo
     [SerializeField] private TMP_Text enemyHealthText; 
 
     public void UpdateEnemyHealthBar(int currentHealth, int maxHealth)
     {
-        // 1. Actualizar el Slider (Visual)
-        // if (enemyHealthSlider != null)
-        // {
-        //     float value = (float)currentHealth / maxHealth; 
-        //     enemyHealthSlider.value = value;
-        // }
-
-        // 2. Actualizar el Texto Numérico (Precisión)
-        // --- AQUÍ ESTÁ EL CAMBIO ---
         if (enemyHealthText != null)
         {
-            // Esto escribirá algo como: "15 / 50"
             enemyHealthText.text = $"{currentHealth} / {maxHealth}";
-            
-            // O si prefieres que diga "HP: 15", usa esta línea:
-            // enemyHealthText.text = $"HP: {currentHealth}";
         }
     }
 
     void Awake()
     {
         if (enemyImage != null) enemyAnimator = enemyImage.GetComponent<Animator>();
-        // if (errorCountText != null) originalErrorPos = errorCountText.transform.localPosition;
     }
 
     void Start()
     {
         executeButton.onClick.AddListener(OnExecutePressed);
         if (battleUIPanel != null) battleUIPanel.SetActive(false);
+
+        // --- NUEVO: Configurar botón de ayuda ---
+        if (commandListButton != null && commandHelperUI != null)
+        {
+            commandListButton.onClick.AddListener(() => commandHelperUI.Toggle());
+        }
+    }
+
+    // --- NUEVO: Método para inicializar la lista de comandos (llamado desde BattleManager) ---
+    public void InitializeCommandHelper(List<Comand> commands)
+    {
+        if (commandHelperUI != null)
+        {
+            commandHelperUI.Initialize(commands, OnCommandSelectedFromHelper);
+        }
+    }
+
+    private void OnCommandSelectedFromHelper(string commandKeyword)
+    {
+        if (commandInput != null)
+        {
+            // Agregamos el comando al input. 
+            // Si ya hay texto, añadimos una coma y espacio.
+            if (string.IsNullOrEmpty(commandInput.text))
+            {
+                commandInput.text = commandKeyword;
+            }
+            else
+            {
+                commandInput.text += ", " + commandKeyword;
+            }
+            
+            // Opcional: Cerrar el panel al seleccionar
+            // commandHelperUI.Hide(); 
+        }
     }
 
     public void UpdateCommandStatusUI(List<Comand> playerCommands, Comand activeBuffCmd = null, int turnsLeft = 0)
@@ -187,43 +209,6 @@ public class BattleUIManager : MonoBehaviour
         }
     }
 
-    // --- MEJORA 2: SHAKE (TEMBLOR) EN ERRORES ---
-    // public void UpdateErrorCount(int count)
-    // {
-    //     if (errorCountText != null)
-    //     {
-    //         errorCountText.text = count.ToString();
-            
-    //         // Hacemos que el texto tiemble y se ponga rojo momentáneamente
-    //         StartCoroutine(ShakeElement(errorCountText.transform, originalErrorPos));
-    //     }
-    // }
-
-    // private IEnumerator ShakeElement(Transform target, Vector3 originalPos)
-    // {
-    //     float duration = 0.3f;
-    //     float magnitude = 10f; // Qué tan fuerte tiembla
-    //     float elapsed = 0f;
-
-    //     // Cambiar color a rojo (feedback visual rápido)
-    //     Color originalColor = errorCountText.color;
-    //     errorCountText.color = Color.red;
-
-    //     while (elapsed < duration)
-    //     {
-    //         float x = Random.Range(-1f, 1f) * magnitude;
-    //         float y = Random.Range(-1f, 1f) * magnitude;
-
-    //         target.localPosition = originalPos + new Vector3(x, y, 0);
-
-    //         elapsed += Time.deltaTime;
-    //         yield return null;
-    //     }
-
-    //     target.localPosition = originalPos; // Regresar al sitio
-    //     errorCountText.color = originalColor; // Regresar al color
-    // }
-
     public void UpdatePlayerInfo(string playerName, int level)
     {
         if (playerNameText != null) playerNameText.text = playerName;
@@ -262,10 +247,10 @@ public class BattleUIManager : MonoBehaviour
             enemyAnimator.SetTrigger(triggerName);
 
             // Si es daño, hagamos que parpadee rojo
-            // if (triggerName == "Damage" || triggerName == "TakeDamage")
-            // {
-            //     StartCoroutine(FlashEnemyRed());
-            // }
+            if (triggerName == "Damage" || triggerName == "TakeDamage")
+            {
+                StartCoroutine(FlashEnemyRed());
+            }
         }
     }
 

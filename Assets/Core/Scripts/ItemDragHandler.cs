@@ -43,6 +43,14 @@ public class ItemDragHandler : MonoBehaviour, IDragHandler, IBeginDragHandler, I
         }
         Slot originalSlot = originalParent.GetComponent<Slot>();
 
+        if (dropSlot != null && dropSlot == originalSlot)
+        {
+            // Simplemente regresamos visualmente y terminamos la función.
+            transform.SetParent(originalParent);
+            GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
+            return; // <--- ¡IMPORTANTE! Nos salimos aquí para que no ejecute el Destroy.
+        }
+
         if (dropSlot != null)
         {
             if (dropSlot.currentItem != null)

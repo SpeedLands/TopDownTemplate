@@ -123,10 +123,18 @@ public class PlayerHealth : MonoBehaviour
     /// </summary>
     public void UpdateMaxHealthInBattle(int battleMaxHealth)
     {
+        // 1. ¡IMPORTANTE! Actualizamos la lógica interna
+        maxHealthInQuarters = battleMaxHealth; 
+
+        // 2. Actualizamos los dibujos de corazones
         int maxHearts = battleMaxHealth / 4;
         if (heartUIRPG != null) heartUIRPG.SetMaxHearts(maxHearts);
-        // Opcional: Curar al jugador al máximo de la nueva vida de batalla
-        // currentHealth = battleMaxHealth;
+
+        // 3. (Opcional) Si el dado te da vida extra, ¿quieres que se llene?
+        // Si sí, descomenta esto:
+        currentHealth = maxHealthInQuarters;
+
+        // 4. Refrescamos la UI
         if (heartUIRPG != null) heartUIRPG.UpdateHearts(currentHealth);
     }
 
