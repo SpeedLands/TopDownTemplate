@@ -1,12 +1,20 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using TMPro;
 
 public class EndingController : MonoBehaviour
 {
     [Header("Ending Settings")]
-    [Tooltip("Assign the UI GameObject that contains the ending text here. It will be enabled when the player enters the zone.")]
-    public GameObject endingTextObject;
+    [Tooltip("Assign the TextMeshPro UI component here.")]
+    public TMP_Text endingText;
+
+    [Tooltip("The message to display.")]
+    [TextArea]
+    public string endingMessage = "Has llegado al final, ya no hay nada más que hacer. Este mundo dejará de existir...";
+
+    [Tooltip("Time in seconds between each character.")]
+    public float typingSpeed = 0.05f;
 
     [Tooltip("How long to wait after the text appears before returning to the menu.")]
     public float waitTime = 5f;
@@ -42,10 +50,17 @@ public class EndingController : MonoBehaviour
         // Wait for the fade to finish (ScreenFade usually takes 0.5s, so 1s is safe)
         yield return new WaitForSeconds(1.0f);
 
-        // 2. Show the Narrative Text
-        if (endingTextObject != null)
+        // 2. Show the Narrative Text with Typewriter Effect
+        if (endingText != null)
         {
-            endingTextObject.SetActive(true);
+            endingText.gameObject.SetActive(true);
+            endingText.text = ""; // Clear any existing text (like "Loading...")
+
+            foreach (char letter in endingMessage.ToCharArray())
+            {
+                endingText.text += letter;
+                yield return new WaitForSeconds(typingSpeed);
+            }
         }
 
         // 3. Wait for the player to read

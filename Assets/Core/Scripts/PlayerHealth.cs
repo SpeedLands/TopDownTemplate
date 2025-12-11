@@ -36,6 +36,7 @@ public class PlayerHealth : MonoBehaviour
         playerStats.OnStatsChanged += UpdateHealthFromStats;
         // Inicializamos la vida por primera vez
         UpdateHealthFromStats();
+        ResetHealth(); // Inicializamos con vida llena al empezar
     }
 
     private void OnDestroy()
@@ -58,9 +59,16 @@ public class PlayerHealth : MonoBehaviour
         if (heartUI != null) heartUI.SetMaxHearts(maxHearts);
         if (heartUIRPG != null) heartUIRPG.SetMaxHearts(maxHearts);
         
-        // Al actualizar la vida máxima, curamos al jugador completamente.
-        // Podrías cambiar esta lógica si prefieres que la vida actual no se altere.
-        ResetHealth();
+        // CORRECCIÓN: Ya no reseteamos la vida aquí para evitar curación mágica post-batalla.
+        // Solo aseguramos que no tengamos más vida de la permitida.
+        if (currentHealth > maxHealthInQuarters)
+        {
+            currentHealth = maxHealthInQuarters;
+        }
+        
+        // Actualizamos la UI por si acaso hubo recorte
+        if (heartUI != null) heartUI.UpdateHearts(currentHealth);
+        if (heartUIRPG != null) heartUIRPG.UpdateHearts(currentHealth);
     }
 
     // El resto del código de PlayerHealth permanece mayormente igual...

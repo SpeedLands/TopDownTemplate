@@ -1200,7 +1200,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -1026, y: 434}
+  m_AnchoredPosition: {x: -850, y: 428}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &63809202
@@ -1267,7 +1267,7 @@ GameObject:
   - component: {fileID: 79954134}
   - component: {fileID: 79954133}
   - component: {fileID: 79954132}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Colision
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -35273,6 +35273,7 @@ GameObject:
   m_Component:
   - component: {fileID: 137657235}
   - component: {fileID: 137657236}
+  - component: {fileID: 137657237}
   m_Layer: 0
   m_Name: Z4
   m_TagString: Untagged
@@ -35350,6 +35351,19 @@ PolygonCollider2D:
       - {x: -9.213601, y: -4.022556}
       - {x: 10.76889, y: -4.078204}
   m_UseDelaunayMesh: 0
+--- !u!114 &137657237
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 137657234}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d7f6bae7d43b4a478eca9446fa248e5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MusicZone
+  zoneMusic: {fileID: 8300000, guid: 8cbcfd72b24acbf479066e2f105ac367, type: 3}
 --- !u!1 &138154436
 GameObject:
   m_ObjectHideFlags: 0
@@ -35360,6 +35374,7 @@ GameObject:
   m_Component:
   - component: {fileID: 138154437}
   - component: {fileID: 138154438}
+  - component: {fileID: 138154439}
   m_Layer: 0
   m_Name: W4
   m_TagString: Untagged
@@ -35434,6 +35449,19 @@ PolygonCollider2D:
       - {x: -8.397502, y: -4.6727753}
       - {x: 11.521387, y: -4.6727715}
   m_UseDelaunayMesh: 0
+--- !u!114 &138154439
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 138154436}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d7f6bae7d43b4a478eca9446fa248e5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MusicZone
+  zoneMusic: {fileID: 8300000, guid: 740681141a527384495536fe1bd36cd3, type: 3}
 --- !u!1 &138911729
 GameObject:
   m_ObjectHideFlags: 0
@@ -35560,7 +35588,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4a0eb66b66b05694b8527234f464df49, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EndingController
-  endingTextObject: {fileID: 991928904}
+  endingText: {fileID: 991928905}
+  endingMessage: "Has llegado al final, ya no hay nada m\xE1s que hacer. Este mundo
+    dejar\xE1 de existir..."
+  typingSpeed: 0.05
   waitTime: 5
   menuSceneName: Menu
 --- !u!61 &141764149
@@ -35680,6 +35711,10 @@ PrefabInstance:
       propertyPath: playerTransform
       value: 
       objectReference: {fileID: 2043353944}
+    - target: {fileID: 8327858089097637374, guid: f3457b11c212bdd43946e3cf85a9ebf7, type: 3}
+      propertyPath: obstacleMask.m_Bits
+      value: 8
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -36826,6 +36861,10 @@ PrefabInstance:
       propertyPath: playerTransform
       value: 
       objectReference: {fileID: 2043353944}
+    - target: {fileID: 8327858089097637374, guid: f3457b11c212bdd43946e3cf85a9ebf7, type: 3}
+      propertyPath: obstacleMask.m_Bits
+      value: 8
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -37237,6 +37276,7 @@ GameObject:
   m_Component:
   - component: {fileID: 260182982}
   - component: {fileID: 260182983}
+  - component: {fileID: 260182984}
   m_Layer: 0
   m_Name: Z2
   m_TagString: Untagged
@@ -37312,6 +37352,19 @@ PolygonCollider2D:
       - {x: -8.270673, y: -3.9489794}
       - {x: 11.677866, y: -3.8821695}
   m_UseDelaunayMesh: 0
+--- !u!114 &260182984
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 260182981}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d7f6bae7d43b4a478eca9446fa248e5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MusicZone
+  zoneMusic: {fileID: 8300000, guid: 8cbcfd72b24acbf479066e2f105ac367, type: 3}
 --- !u!1 &278508737
 GameObject:
   m_ObjectHideFlags: 0
@@ -37437,6 +37490,11 @@ MonoBehaviour:
   playerTransform: {fileID: 2043353944}
   chaseSpeed: 2
   stoppingDistance: 1.5
+  detectionRadius: 5
+  obstacleMask:
+    serializedVersion: 2
+    m_Bits: 8
+  detectionCheckDelay: 0.2
 --- !u!50 &278508743
 Rigidbody2D:
   serializedVersion: 5
@@ -39414,6 +39472,10 @@ PrefabInstance:
       propertyPath: playerTransform
       value: 
       objectReference: {fileID: 2043353944}
+    - target: {fileID: 8327858089097637374, guid: f3457b11c212bdd43946e3cf85a9ebf7, type: 3}
+      propertyPath: obstacleMask.m_Bits
+      value: 8
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -39475,6 +39537,10 @@ PrefabInstance:
       propertyPath: playerTransform
       value: 
       objectReference: {fileID: 2043353944}
+    - target: {fileID: 8327858089097637374, guid: f3457b11c212bdd43946e3cf85a9ebf7, type: 3}
+      propertyPath: obstacleMask.m_Bits
+      value: 8
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -45541,6 +45607,20 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f982f5015db6213498a594fcb77a4138, type: 3}
+--- !u!114 &421694252
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc1515ab76e54f068e2f2207940fab32, type: 3}
+  m_Name: UI/Submit
+  m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.InputActionReference
+  m_Asset: {fileID: -944628639613478452, guid: a07cb37224abe1d479bedf33dc00b45d, type: 3}
+  m_ActionId: 3202fd32-241d-4708-b515-044218ab7e10
 --- !u!1 &422561266
 GameObject:
   m_ObjectHideFlags: 0
@@ -45814,6 +45894,7 @@ GameObject:
   m_Component:
   - component: {fileID: 467514138}
   - component: {fileID: 467514139}
+  - component: {fileID: 467514140}
   m_Layer: 0
   m_Name: Z6
   m_TagString: Untagged
@@ -45888,6 +45969,19 @@ PolygonCollider2D:
       - {x: -7.973565, y: -3.8627548}
       - {x: 11.950541, y: -3.8627586}
   m_UseDelaunayMesh: 0
+--- !u!114 &467514140
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 467514137}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d7f6bae7d43b4a478eca9446fa248e5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MusicZone
+  zoneMusic: {fileID: 8300000, guid: 8cbcfd72b24acbf479066e2f105ac367, type: 3}
 --- !u!1 &475738072
 GameObject:
   m_ObjectHideFlags: 0
@@ -45984,6 +46078,20 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.55363464, y: 2.9228082}
   m_EdgeRadius: 0
+--- !u!114 &489353672
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc1515ab76e54f068e2f2207940fab32, type: 3}
+  m_Name: UI/Navigate
+  m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.InputActionReference
+  m_Asset: {fileID: -944628639613478452, guid: a07cb37224abe1d479bedf33dc00b45d, type: 3}
+  m_ActionId: 92a49e81-2082-4e24-a90e-782b6a3b3987
 --- !u!1001 &492221012
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -46184,6 +46292,7 @@ GameObject:
   m_Component:
   - component: {fileID: 503309750}
   - component: {fileID: 503309751}
+  - component: {fileID: 503309752}
   m_Layer: 0
   m_Name: Q4
   m_TagString: Untagged
@@ -46259,6 +46368,19 @@ PolygonCollider2D:
       - {x: -10.348069, y: -6.3114586}
       - {x: 9.627508, y: -6.1804495}
   m_UseDelaunayMesh: 0
+--- !u!114 &503309752
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 503309749}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d7f6bae7d43b4a478eca9446fa248e5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MusicZone
+  zoneMusic: {fileID: 8300000, guid: b3c420160b2bbec469891a9c4b5bdcaf, type: 3}
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -47225,6 +47347,7 @@ GameObject:
   m_Component:
   - component: {fileID: 589301131}
   - component: {fileID: 589301132}
+  - component: {fileID: 589301133}
   m_Layer: 0
   m_Name: Z5
   m_TagString: Untagged
@@ -47299,6 +47422,19 @@ PolygonCollider2D:
       - {x: -8.8967905, y: -4.2888613}
       - {x: 10.956308, y: -4.3598795}
   m_UseDelaunayMesh: 0
+--- !u!114 &589301133
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 589301130}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d7f6bae7d43b4a478eca9446fa248e5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MusicZone
+  zoneMusic: {fileID: 8300000, guid: 8cbcfd72b24acbf479066e2f105ac367, type: 3}
 --- !u!1001 &596006953
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -48196,6 +48332,20 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.5383606, y: 2.9811964}
   m_EdgeRadius: 0
+--- !u!114 &690913941
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc1515ab76e54f068e2f2207940fab32, type: 3}
+  m_Name: UI/TrackedDevicePosition
+  m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.InputActionReference
+  m_Asset: {fileID: -944628639613478452, guid: a07cb37224abe1d479bedf33dc00b45d, type: 3}
+  m_ActionId: 7abf4c74-5496-4b99-9472-27c31fb99501
 --- !u!1 &691877080
 GameObject:
   m_ObjectHideFlags: 0
@@ -48271,6 +48421,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 691877080}
   m_CullTransparentMesh: 1
+--- !u!114 &700686345
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc1515ab76e54f068e2f2207940fab32, type: 3}
+  m_Name: UI/RightClick
+  m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.InputActionReference
+  m_Asset: {fileID: -944628639613478452, guid: a07cb37224abe1d479bedf33dc00b45d, type: 3}
+  m_ActionId: d97a2daf-20cd-4df3-84bb-c0f41262a3b5
 --- !u!1 &712202926
 GameObject:
   m_ObjectHideFlags: 0
@@ -48367,6 +48531,20 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 0.2626791, y: 2.3517556}
   m_EdgeRadius: 0
+--- !u!114 &719703333
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc1515ab76e54f068e2f2207940fab32, type: 3}
+  m_Name: UI/MiddleClick
+  m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.InputActionReference
+  m_Asset: {fileID: -944628639613478452, guid: a07cb37224abe1d479bedf33dc00b45d, type: 3}
+  m_ActionId: bd139d82-4713-4f9d-92f0-f19ad51248e2
 --- !u!1 &740401488
 GameObject:
   m_ObjectHideFlags: 0
@@ -48456,6 +48634,7 @@ GameObject:
   m_Component:
   - component: {fileID: 741170155}
   - component: {fileID: 741170156}
+  - component: {fileID: 741170157}
   m_Layer: 0
   m_Name: Z1
   m_TagString: Untagged
@@ -48531,6 +48710,19 @@ PolygonCollider2D:
       - {x: -8.00344, y: -4.2162094}
       - {x: 11.945101, y: -4.349827}
   m_UseDelaunayMesh: 0
+--- !u!114 &741170157
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 741170154}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d7f6bae7d43b4a478eca9446fa248e5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MusicZone
+  zoneMusic: {fileID: 8300000, guid: 8cbcfd72b24acbf479066e2f105ac367, type: 3}
 --- !u!1001 &742441434
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -48587,11 +48779,29 @@ PrefabInstance:
       propertyPath: playerTransform
       value: 
       objectReference: {fileID: 2043353944}
+    - target: {fileID: 8327858089097637374, guid: f3457b11c212bdd43946e3cf85a9ebf7, type: 3}
+      propertyPath: obstacleMask.m_Bits
+      value: 8
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f3457b11c212bdd43946e3cf85a9ebf7, type: 3}
+--- !u!114 &760587623
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc1515ab76e54f068e2f2207940fab32, type: 3}
+  m_Name: UI/Cancel
+  m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.InputActionReference
+  m_Asset: {fileID: -944628639613478452, guid: a07cb37224abe1d479bedf33dc00b45d, type: 3}
+  m_ActionId: c1b53e82-a9d8-4641-b2f8-8d5f7ac2bebd
 --- !u!1001 &767374921
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -48648,6 +48858,10 @@ PrefabInstance:
       propertyPath: playerTransform
       value: 
       objectReference: {fileID: 2043353944}
+    - target: {fileID: 8327858089097637374, guid: f3457b11c212bdd43946e3cf85a9ebf7, type: 3}
+      propertyPath: obstacleMask.m_Bits
+      value: 8
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -49874,6 +50088,10 @@ PrefabInstance:
       propertyPath: playerTransform
       value: 
       objectReference: {fileID: 2043353944}
+    - target: {fileID: 8327858089097637374, guid: f3457b11c212bdd43946e3cf85a9ebf7, type: 3}
+      propertyPath: obstacleMask.m_Bits
+      value: 8
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -50546,6 +50764,7 @@ GameObject:
   m_Component:
   - component: {fileID: 921760119}
   - component: {fileID: 921760120}
+  - component: {fileID: 921760121}
   m_Layer: 0
   m_Name: W5
   m_TagString: Untagged
@@ -50621,6 +50840,19 @@ PolygonCollider2D:
       - {x: -9.255475, y: -5.2065964}
       - {x: 10.721334, y: -5.2066}
   m_UseDelaunayMesh: 0
+--- !u!114 &921760121
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 921760118}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d7f6bae7d43b4a478eca9446fa248e5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MusicZone
+  zoneMusic: {fileID: 8300000, guid: 740681141a527384495536fe1bd36cd3, type: 3}
 --- !u!1001 &971114965
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -51058,6 +51290,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &985404975
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc1515ab76e54f068e2f2207940fab32, type: 3}
+  m_Name: UI/ScrollWheel
+  m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.InputActionReference
+  m_Asset: {fileID: -944628639613478452, guid: a07cb37224abe1d479bedf33dc00b45d, type: 3}
+  m_ActionId: 485a4d65-91de-4a94-8310-ba37bb29e7ab
 --- !u!1 &991881627
 GameObject:
   m_ObjectHideFlags: 0
@@ -51386,6 +51632,10 @@ PrefabInstance:
       propertyPath: playerTransform
       value: 
       objectReference: {fileID: 2043353944}
+    - target: {fileID: 8327858089097637374, guid: f3457b11c212bdd43946e3cf85a9ebf7, type: 3}
+      propertyPath: obstacleMask.m_Bits
+      value: 8
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -51401,6 +51651,7 @@ GameObject:
   m_Component:
   - component: {fileID: 998353497}
   - component: {fileID: 998353498}
+  - component: {fileID: 998353499}
   m_Layer: 0
   m_Name: F3
   m_TagString: Untagged
@@ -51476,6 +51727,19 @@ PolygonCollider2D:
       - {x: -9.405996, y: -5.011737}
       - {x: 10.644299, y: -4.9742146}
   m_UseDelaunayMesh: 0
+--- !u!114 &998353499
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 998353496}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d7f6bae7d43b4a478eca9446fa248e5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MusicZone
+  zoneMusic: {fileID: 8300000, guid: b3c420160b2bbec469891a9c4b5bdcaf, type: 3}
 --- !u!1 &1001699799
 GameObject:
   m_ObjectHideFlags: 0
@@ -51943,7 +52207,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: c660e8d3f95155a428dd7d93105186a9, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 0.69
+  m_Volume: 1
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -52406,6 +52670,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1069710455}
   - component: {fileID: 1069710456}
+  - component: {fileID: 1069710457}
   m_Layer: 0
   m_Name: W1
   m_TagString: Untagged
@@ -52481,6 +52746,19 @@ PolygonCollider2D:
       - {x: -8.623839, y: -3.8797054}
       - {x: 11.302528, y: -4.1410427}
   m_UseDelaunayMesh: 0
+--- !u!114 &1069710457
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1069710454}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d7f6bae7d43b4a478eca9446fa248e5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MusicZone
+  zoneMusic: {fileID: 8300000, guid: 740681141a527384495536fe1bd36cd3, type: 3}
 --- !u!1 &1081700283
 GameObject:
   m_ObjectHideFlags: 0
@@ -58539,6 +58817,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1163399113}
   - component: {fileID: 1163399114}
+  - component: {fileID: 1163399115}
   m_Layer: 0
   m_Name: Q6
   m_TagString: Untagged
@@ -58613,6 +58892,19 @@ PolygonCollider2D:
       - {x: -9.618073, y: -4.6874056}
       - {x: 10.428469, y: -4.6295185}
   m_UseDelaunayMesh: 0
+--- !u!114 &1163399115
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1163399112}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d7f6bae7d43b4a478eca9446fa248e5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MusicZone
+  zoneMusic: {fileID: 8300000, guid: b3c420160b2bbec469891a9c4b5bdcaf, type: 3}
 --- !u!1 &1168719748
 GameObject:
   m_ObjectHideFlags: 0
@@ -66106,6 +66398,10 @@ PrefabInstance:
       propertyPath: playerTransform
       value: 
       objectReference: {fileID: 2043353944}
+    - target: {fileID: 8327858089097637374, guid: f3457b11c212bdd43946e3cf85a9ebf7, type: 3}
+      propertyPath: obstacleMask.m_Bits
+      value: 8
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -66121,6 +66417,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1284327169}
   - component: {fileID: 1284327170}
+  - component: {fileID: 1284327171}
   m_Layer: 0
   m_Name: W3
   m_TagString: Untagged
@@ -66196,6 +66493,19 @@ PolygonCollider2D:
       - {x: -8.902684, y: -4.566122}
       - {x: 11.058386, y: -4.6893044}
   m_UseDelaunayMesh: 0
+--- !u!114 &1284327171
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1284327168}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d7f6bae7d43b4a478eca9446fa248e5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MusicZone
+  zoneMusic: {fileID: 8300000, guid: 740681141a527384495536fe1bd36cd3, type: 3}
 --- !u!1 &1297276493
 GameObject:
   m_ObjectHideFlags: 0
@@ -67062,7 +67372,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -840, y: -218}
+  m_AnchoredPosition: {x: -725, y: -285}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1376477551
@@ -67263,6 +67573,11 @@ MonoBehaviour:
   playerTransform: {fileID: 2043353944}
   chaseSpeed: 2
   stoppingDistance: 1.5
+  detectionRadius: 5
+  obstacleMask:
+    serializedVersion: 2
+    m_Bits: 8
+  detectionCheckDelay: 0.2
 --- !u!50 &1378954057
 Rigidbody2D:
   serializedVersion: 5
@@ -68000,6 +68315,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1427560827}
   - component: {fileID: 1427560828}
+  - component: {fileID: 1427560829}
   m_Layer: 0
   m_Name: C1
   m_TagString: Untagged
@@ -68074,6 +68390,19 @@ PolygonCollider2D:
       - {x: -8.424108, y: -5.0723515}
       - {x: 11.640875, y: -4.9934006}
   m_UseDelaunayMesh: 0
+--- !u!114 &1427560829
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1427560826}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d7f6bae7d43b4a478eca9446fa248e5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MusicZone
+  zoneMusic: {fileID: 8300000, guid: c660e8d3f95155a428dd7d93105186a9, type: 3}
 --- !u!1 &1439493178
 GameObject:
   m_ObjectHideFlags: 0
@@ -72535,6 +72864,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1496395399}
   - component: {fileID: 1496395400}
+  - component: {fileID: 1496395401}
   m_Layer: 0
   m_Name: Q1
   m_TagString: Untagged
@@ -72611,6 +72941,19 @@ PolygonCollider2D:
       - {x: -7.9075217, y: -5.4870486}
       - {x: 12.035196, y: -5.4870462}
   m_UseDelaunayMesh: 0
+--- !u!114 &1496395401
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1496395398}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d7f6bae7d43b4a478eca9446fa248e5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MusicZone
+  zoneMusic: {fileID: 8300000, guid: b3c420160b2bbec469891a9c4b5bdcaf, type: 3}
 --- !u!1 &1496942097
 GameObject:
   m_ObjectHideFlags: 0
@@ -73210,7 +73553,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 945, y: -222}
+  m_AnchoredPosition: {x: 848, y: -277}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1542763374
@@ -73918,6 +74261,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1591079994}
   - component: {fileID: 1591079995}
+  - component: {fileID: 1591079996}
   m_Layer: 0
   m_Name: Z7
   m_TagString: Untagged
@@ -73992,6 +74336,19 @@ PolygonCollider2D:
       - {x: -8.287325, y: -3.9950309}
       - {x: 11.6503315, y: -3.9065297}
   m_UseDelaunayMesh: 0
+--- !u!114 &1591079996
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1591079993}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d7f6bae7d43b4a478eca9446fa248e5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MusicZone
+  zoneMusic: {fileID: 8300000, guid: 8cbcfd72b24acbf479066e2f105ac367, type: 3}
 --- !u!1 &1592659866
 GameObject:
   m_ObjectHideFlags: 0
@@ -75220,6 +75577,10 @@ PrefabInstance:
       propertyPath: playerTransform
       value: 
       objectReference: {fileID: 2043353944}
+    - target: {fileID: 8327858089097637374, guid: f3457b11c212bdd43946e3cf85a9ebf7, type: 3}
+      propertyPath: obstacleMask.m_Bits
+      value: 8
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -75524,6 +75885,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1708637997}
   - component: {fileID: 1708637998}
+  - component: {fileID: 1708637999}
   m_Layer: 0
   m_Name: T3
   m_TagString: Untagged
@@ -75600,6 +75962,19 @@ PolygonCollider2D:
       - {x: -9.359747, y: -5.244403}
       - {x: 10.62994, y: -5.2024612}
   m_UseDelaunayMesh: 0
+--- !u!114 &1708637999
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1708637996}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d7f6bae7d43b4a478eca9446fa248e5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MusicZone
+  zoneMusic: {fileID: 8300000, guid: c660e8d3f95155a428dd7d93105186a9, type: 3}
 --- !u!1 &1714835794
 GameObject:
   m_ObjectHideFlags: 0
@@ -75610,6 +75985,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1714835795}
   - component: {fileID: 1714835796}
+  - component: {fileID: 1714835797}
   m_Layer: 0
   m_Name: T1
   m_TagString: Untagged
@@ -75687,6 +76063,19 @@ PolygonCollider2D:
       - {x: -10.932012, y: -1.107012}
       - {x: 9.030856, y: -1.0569983}
   m_UseDelaunayMesh: 0
+--- !u!114 &1714835797
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1714835794}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d7f6bae7d43b4a478eca9446fa248e5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MusicZone
+  zoneMusic: {fileID: 8300000, guid: c660e8d3f95155a428dd7d93105186a9, type: 3}
 --- !u!1 &1732976056
 GameObject:
   m_ObjectHideFlags: 0
@@ -76315,6 +76704,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1764251740}
   - component: {fileID: 1764251741}
+  - component: {fileID: 1764251742}
   m_Layer: 0
   m_Name: Q5
   m_TagString: Untagged
@@ -76390,6 +76780,19 @@ PolygonCollider2D:
       - {x: -8.684019, y: -5.2133713}
       - {x: 11.210051, y: -5.27814}
   m_UseDelaunayMesh: 0
+--- !u!114 &1764251742
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1764251739}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d7f6bae7d43b4a478eca9446fa248e5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MusicZone
+  zoneMusic: {fileID: 8300000, guid: b3c420160b2bbec469891a9c4b5bdcaf, type: 3}
 --- !u!1 &1768334734
 GameObject:
   m_ObjectHideFlags: 0
@@ -77359,6 +77762,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1825905080}
   - component: {fileID: 1825905081}
+  - component: {fileID: 1825905082}
   m_Layer: 0
   m_Name: T2
   m_TagString: Untagged
@@ -77435,6 +77839,19 @@ PolygonCollider2D:
       - {x: -7.9560013, y: -5.047836}
       - {x: 12.1261635, y: -5.147519}
   m_UseDelaunayMesh: 0
+--- !u!114 &1825905082
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1825905079}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d7f6bae7d43b4a478eca9446fa248e5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MusicZone
+  zoneMusic: {fileID: 8300000, guid: c660e8d3f95155a428dd7d93105186a9, type: 3}
 --- !u!1 &1829832060
 GameObject:
   m_ObjectHideFlags: 0
@@ -78257,6 +78674,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1898062683}
   - component: {fileID: 1898062684}
+  - component: {fileID: 1898062685}
   m_Layer: 0
   m_Name: F1
   m_TagString: Untagged
@@ -78331,6 +78749,19 @@ PolygonCollider2D:
       - {x: -12.87431, y: 2.0596309}
       - {x: 7.126891, y: 2.0637457}
   m_UseDelaunayMesh: 0
+--- !u!114 &1898062685
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1898062682}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d7f6bae7d43b4a478eca9446fa248e5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MusicZone
+  zoneMusic: {fileID: 8300000, guid: c660e8d3f95155a428dd7d93105186a9, type: 3}
 --- !u!1 &1904773503
 GameObject:
   m_ObjectHideFlags: 0
@@ -78416,6 +78847,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1906612214}
   - component: {fileID: 1906612216}
+  - component: {fileID: 1906612217}
   m_Layer: 0
   m_Name: F2
   m_TagString: Untagged
@@ -78493,6 +78925,19 @@ PolygonCollider2D:
       - {x: -10.858206, y: -1.0824105}
       - {x: 9.030856, y: -1.0569983}
   m_UseDelaunayMesh: 0
+--- !u!114 &1906612217
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1906612213}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d7f6bae7d43b4a478eca9446fa248e5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MusicZone
+  zoneMusic: {fileID: 8300000, guid: c660e8d3f95155a428dd7d93105186a9, type: 3}
 --- !u!1 &1906748001
 GameObject:
   m_ObjectHideFlags: 0
@@ -78503,6 +78948,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1906748002}
   - component: {fileID: 1906748003}
+  - component: {fileID: 1906748004}
   m_Layer: 0
   m_Name: W7
   m_TagString: Untagged
@@ -78577,6 +79023,19 @@ PolygonCollider2D:
       - {x: -10.437676, y: -5.877964}
       - {x: 9.343253, y: -5.877968}
   m_UseDelaunayMesh: 0
+--- !u!114 &1906748004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1906748001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d7f6bae7d43b4a478eca9446fa248e5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MusicZone
+  zoneMusic: {fileID: 8300000, guid: 740681141a527384495536fe1bd36cd3, type: 3}
 --- !u!1 &1907501247
 GameObject:
   m_ObjectHideFlags: 0
@@ -78672,7 +79131,7 @@ GameObject:
   - component: {fileID: 1912934384}
   - component: {fileID: 1912934386}
   - component: {fileID: 1912934385}
-  m_Layer: 4
+  m_Layer: 0
   m_Name: Ground
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -160932,6 +161391,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1919961620}
   - component: {fileID: 1919961621}
+  - component: {fileID: 1919961622}
   m_Layer: 0
   m_Name: Q2
   m_TagString: Untagged
@@ -161007,6 +161467,19 @@ PolygonCollider2D:
       - {x: -7.7288833, y: -4.491146}
       - {x: 12.247862, y: -4.602729}
   m_UseDelaunayMesh: 0
+--- !u!114 &1919961622
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1919961619}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d7f6bae7d43b4a478eca9446fa248e5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MusicZone
+  zoneMusic: {fileID: 8300000, guid: b3c420160b2bbec469891a9c4b5bdcaf, type: 3}
 --- !u!1 &1939249331
 GameObject:
   m_ObjectHideFlags: 0
@@ -161041,17 +161514,17 @@ MonoBehaviour:
   m_MoveRepeatDelay: 0.5
   m_MoveRepeatRate: 0.1
   m_XRTrackingOrigin: {fileID: 0}
-  m_ActionsAsset: {fileID: -944628639613478452, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_PointAction: {fileID: -1654692200621890270, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_MoveAction: {fileID: -8784545083839296357, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_SubmitAction: {fileID: 392368643174621059, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_CancelAction: {fileID: 7727032971491509709, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_LeftClickAction: {fileID: 3001919216989983466, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_MiddleClickAction: {fileID: -2185481485913320682, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_RightClickAction: {fileID: -4090225696740746782, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_ScrollWheelAction: {fileID: 6240969308177333660, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_TrackedDevicePositionAction: {fileID: 6564999863303420839, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_TrackedDeviceOrientationAction: {fileID: 7970375526676320489, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
+  m_ActionsAsset: {fileID: -944628639613478452, guid: a07cb37224abe1d479bedf33dc00b45d, type: 3}
+  m_PointAction: {fileID: 2081377875}
+  m_MoveAction: {fileID: 489353672}
+  m_SubmitAction: {fileID: 421694252}
+  m_CancelAction: {fileID: 760587623}
+  m_LeftClickAction: {fileID: 1996671174}
+  m_MiddleClickAction: {fileID: 719703333}
+  m_RightClickAction: {fileID: 700686345}
+  m_ScrollWheelAction: {fileID: 985404975}
+  m_TrackedDevicePositionAction: {fileID: 690913941}
+  m_TrackedDeviceOrientationAction: {fileID: 2072974665}
   m_DeselectOnBackgroundClick: 1
   m_PointerBehavior: 0
   m_CursorLockBehavior: 0
@@ -161947,6 +162420,20 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 2.9436226, y: 0.5009612}
   m_EdgeRadius: 0
+--- !u!114 &1996671174
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc1515ab76e54f068e2f2207940fab32, type: 3}
+  m_Name: UI/Click
+  m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.InputActionReference
+  m_Asset: {fileID: -944628639613478452, guid: a07cb37224abe1d479bedf33dc00b45d, type: 3}
+  m_ActionId: 1daed942-459e-4c65-94b9-c223aee8ae3d
 --- !u!1 &1996993053
 GameObject:
   m_ObjectHideFlags: 0
@@ -162039,6 +162526,10 @@ PrefabInstance:
       propertyPath: playerTransform
       value: 
       objectReference: {fileID: 2043353944}
+    - target: {fileID: 8327858089097637374, guid: f3457b11c212bdd43946e3cf85a9ebf7, type: 3}
+      propertyPath: obstacleMask.m_Bits
+      value: 8
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -162123,6 +162614,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2005095252}
   - component: {fileID: 2005095253}
+  - component: {fileID: 2005095254}
   m_Layer: 0
   m_Name: W6
   m_TagString: Untagged
@@ -162198,6 +162690,19 @@ PolygonCollider2D:
       - {x: -9.061774, y: -4.653694}
       - {x: 10.7879505, y: -4.7321587}
   m_UseDelaunayMesh: 0
+--- !u!114 &2005095254
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2005095251}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d7f6bae7d43b4a478eca9446fa248e5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MusicZone
+  zoneMusic: {fileID: 8300000, guid: 740681141a527384495536fe1bd36cd3, type: 3}
 --- !u!1 &2010332526
 GameObject:
   m_ObjectHideFlags: 0
@@ -162208,6 +162713,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2010332527}
   - component: {fileID: 2010332528}
+  - component: {fileID: 2010332529}
   m_Layer: 0
   m_Name: Q3
   m_TagString: Untagged
@@ -162282,6 +162788,19 @@ PolygonCollider2D:
       - {x: -9.750268, y: -4.518977}
       - {x: 10.14374, y: -4.518978}
   m_UseDelaunayMesh: 0
+--- !u!114 &2010332529
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2010332526}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d7f6bae7d43b4a478eca9446fa248e5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MusicZone
+  zoneMusic: {fileID: 8300000, guid: b3c420160b2bbec469891a9c4b5bdcaf, type: 3}
 --- !u!1 &2027508513
 GameObject:
   m_ObjectHideFlags: 0
@@ -162664,6 +163183,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2041655954}
   - component: {fileID: 2041655955}
+  - component: {fileID: 2041655956}
   m_Layer: 0
   m_Name: Z3
   m_TagString: Untagged
@@ -162739,6 +163259,19 @@ PolygonCollider2D:
       - {x: -7.9788675, y: -3.7470446}
       - {x: 12.1040745, y: -3.7792826}
   m_UseDelaunayMesh: 0
+--- !u!114 &2041655956
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2041655953}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d7f6bae7d43b4a478eca9446fa248e5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MusicZone
+  zoneMusic: {fileID: 8300000, guid: 8cbcfd72b24acbf479066e2f105ac367, type: 3}
 --- !u!1 &2043353939
 GameObject:
   m_ObjectHideFlags: 0
@@ -162795,7 +163328,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.PlayerInput
   m_Actions: {fileID: -944628639613478452, guid: a07cb37224abe1d479bedf33dc00b45d, type: 3}
   m_NotificationBehavior: 2
-  m_UIInputModule: {fileID: 0}
+  m_UIInputModule: {fileID: 1939249332}
   m_DeviceLostEvent:
     m_PersistentCalls:
       m_Calls: []
@@ -162910,7 +163443,7 @@ MonoBehaviour:
   m_DefaultControlScheme: 
   m_DefaultActionMap: Player
   m_SplitScreenIndex: -1
-  m_Camera: {fileID: 0}
+  m_Camera: {fileID: 519420031}
 --- !u!50 &2043353942
 Rigidbody2D:
   serializedVersion: 5
@@ -163450,6 +163983,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2053210690}
   - component: {fileID: 2053210691}
+  - component: {fileID: 2053210692}
   m_Layer: 0
   m_Name: W2
   m_TagString: Untagged
@@ -163526,6 +164060,19 @@ PolygonCollider2D:
       - {x: -9.026111, y: -4.391323}
       - {x: 11.095893, y: -4.630146}
   m_UseDelaunayMesh: 0
+--- !u!114 &2053210692
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2053210689}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d7f6bae7d43b4a478eca9446fa248e5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MusicZone
+  zoneMusic: {fileID: 8300000, guid: 740681141a527384495536fe1bd36cd3, type: 3}
 --- !u!1 &2053678793
 GameObject:
   m_ObjectHideFlags: 0
@@ -164024,6 +164571,34 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2072965419}
   m_CullTransparentMesh: 1
+--- !u!114 &2072974665
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc1515ab76e54f068e2f2207940fab32, type: 3}
+  m_Name: UI/TrackedDeviceOrientation
+  m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.InputActionReference
+  m_Asset: {fileID: -944628639613478452, guid: a07cb37224abe1d479bedf33dc00b45d, type: 3}
+  m_ActionId: 5c6dbe9d-11c7-4b19-a117-d3cc04d56bc5
+--- !u!114 &2081377875
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc1515ab76e54f068e2f2207940fab32, type: 3}
+  m_Name: UI/Point
+  m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.InputActionReference
+  m_Asset: {fileID: -944628639613478452, guid: a07cb37224abe1d479bedf33dc00b45d, type: 3}
+  m_ActionId: eabe8545-283e-4fc3-a1b4-307c3507fe42
 --- !u!1 &2087558405
 GameObject:
   m_ObjectHideFlags: 0
@@ -164765,6 +165340,10 @@ PrefabInstance:
       propertyPath: playerTransform
       value: 
       objectReference: {fileID: 2043353944}
+    - target: {fileID: 8327858089097637374, guid: f3457b11c212bdd43946e3cf85a9ebf7, type: 3}
+      propertyPath: obstacleMask.m_Bits
+      value: 8
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -165614,6 +166193,10 @@ PrefabInstance:
       propertyPath: playerTransform
       value: 
       objectReference: {fileID: 2043353944}
+    - target: {fileID: 8327858089097637374, guid: f3457b11c212bdd43946e3cf85a9ebf7, type: 3}
+      propertyPath: obstacleMask.m_Bits
+      value: 8
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

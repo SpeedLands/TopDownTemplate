@@ -486,7 +486,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: VIAJE HACIA EL CODIGO
+  m_text: TREASURE BOUND
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: ad5baee81c4356e4d9ec4741a67df321, type: 2}
   m_sharedMaterial: {fileID: -1683396909499041531, guid: ad5baee81c4356e4d9ec4741a67df321, type: 2}
